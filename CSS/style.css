@@ -34,6 +34,7 @@ button{cursor:pointer}
 .brand img{display:block;width:clamp(8.5rem,14vw,11.5rem);height:auto}
 nav{display:flex;align-items:center;gap:clamp(1rem,3vw,3rem)}
 .site-header nav,.site-header .menu{font:500 1rem/1.4 var(--sans);letter-spacing:.045em;text-transform:uppercase}
+.home-page .site-header nav a[aria-current="page"]{color:var(--green)}
 nav a:hover,footer a:hover{text-decoration:underline;text-underline-offset:.3em}
 nav{justify-content:flex-end;gap:clamp(.75rem,1.8vw,1.8rem)}
 .nav-contact{color:var(--accent);border:1px solid var(--accent);padding:.6rem 1rem;border-radius:100px}
@@ -148,7 +149,7 @@ h3{font-size:clamp(1.7rem,3.4vw,3.2rem);margin-top:.3rem}
 
 .booking-process { background: #000; border-bottom: 1px solid #332923; }
 .booking-inner { border-top: 1px solid var(--line); padding-block: var(--gallery-section-gap) clamp(2.75rem, 5vw, 5rem); }
-.booking-inner h2 { margin: 0 0 clamp(1.5rem, 3vw, 2.5rem); color: var(--paper); font: 800 clamp(1.15rem, 1.8vw, 1.5rem)/1.3 var(--sans); letter-spacing: .15em; text-transform: uppercase; }
+.booking-inner h2 { margin: 0 0 clamp(1.5rem, 3vw, 2.5rem); color: var(--paper); font: 800 clamp(1.25rem, 2vw, 1.625rem)/1.3 var(--sans); letter-spacing: .15em; text-transform: uppercase; }
 .booking-steps { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: clamp(1rem, 3vw, 2.5rem); padding: 0; margin: 0; list-style: none; }
 .booking-steps li { min-width: 0; border-top: 1px solid #594337; padding-top: .8rem; }
 .booking-step-number { display: block; color: var(--accent); font: 800 clamp(2.1rem, 4vw, 3.65rem)/1 var(--sans); letter-spacing: -.055em; }
