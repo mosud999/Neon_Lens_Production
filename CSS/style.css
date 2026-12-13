@@ -1,0 +1,217 @@
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("../assets/fonts/instrument-serif.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("../assets/fonts/instrument-serif-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Manrope";
+  src: url("../assets/fonts/manrope.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
+:root{color-scheme:dark;--ink:#000;--surface:#121212;--paper:#f5f6ff;--muted:#c3cbe1;--accent:#ff6248;--accent-hover:#ff856f;--green:#24dc89;--line:#4d4d4d;--serif:"Instrument Serif",Georgia,serif;--sans:Manrope,system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--paper);font:1rem/1.6 var(--sans)}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--green);outline-offset:5px}
+.skip{position:absolute;top:1rem;left:1rem;z-index:5;background:var(--accent);color:var(--ink);padding:.6rem 1rem;transform:translateY(-200%)}
+.skip:focus{transform:none}
+.wrap{width:min(88%,82rem);margin-inline:auto}
+.site-header{display:flex;align-items:center;justify-content:space-between;gap:2rem;padding:.5rem 6%;background:var(--ink);position:relative;z-index:2}
+.brand{display:block;flex:none}
+.brand img{display:block;width:clamp(8.5rem,14vw,11.5rem);height:auto}
+nav{display:flex;align-items:center;gap:clamp(1rem,3vw,3rem)}
+.site-header nav,.site-header .menu{font:500 1rem/1.4 var(--sans);letter-spacing:.045em;text-transform:uppercase}
+nav a:hover,footer a:hover{text-decoration:underline;text-underline-offset:.3em}
+nav{justify-content:flex-end;gap:clamp(.75rem,1.8vw,1.8rem)}
+.nav-contact{color:var(--accent);border:1px solid var(--accent);padding:.6rem 1rem;border-radius:100px}
+.menu{display:none;background:transparent;color:inherit;border:1px solid #fff6;border-radius:100px;padding:.4rem .85rem}
+.menu-close{display:none}
+.hero{min-height:clamp(35rem,76vh,55rem);position:relative;isolation:isolate;display:grid;align-items:end;background:var(--surface)}
+.hero-slides,.hero::after{position:absolute;inset:0;z-index:-1}
+.hero-image{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .8s ease}
+.hero-image.is-current{opacity:1}
+.hero-image{object-fit:cover;object-position:center 46%}
+.hero::after{content:"";background:linear-gradient(90deg,#000000ef,#00000099 60%,#00000030),linear-gradient(0deg,#000000c9,transparent 80%)}
+.hero-content{padding-block:5rem clamp(3.5rem,9vh,7rem)}
+.label{font-size:.875rem;letter-spacing:.15em;text-transform:uppercase;font-weight:800}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:.96;margin:0}
+h1{max-width:67rem;font-size:clamp(2.65rem,7vw,7.25rem);letter-spacing:-.025em;margin:0 0 .4em}
+h1 em{display:block}
+h1 em{color:var(--accent);font-weight:400}
+h2{font-size:clamp(3rem,6.5vw,6.5rem)}
+.button{display:inline-flex;align-items:center;justify-content:center;min-height:3rem;padding:.65rem 1.25rem;border:1px solid transparent;border-radius:100px;background:var(--accent);color:var(--ink);font-size:.9rem;font-weight:800}
+.button:hover{background:var(--accent-hover)}
+.button-large{min-height:clamp(4rem,6vw,5rem);max-width:100%;padding:.9rem clamp(1.5rem,4vw,3.5rem);font-size:clamp(1.2rem,2vw,1.6rem);text-align:center}
+.button-green{background:var(--green)}
+.button-green:hover{background:#64efac}
+.button-green:focus-visible{outline-color:var(--paper)}
+.work,.social{padding-block:clamp(4.5rem,9vw,8rem)}
+.home-page{--gallery-section-gap:clamp(1.5rem,3vw,2.75rem)}
+.home-page .work{padding-block:var(--gallery-section-gap)}
+.wedding-intro{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:center;gap:clamp(2rem,6vw,7rem);padding-block:clamp(4rem,8vw,7rem);border-bottom:1px solid var(--line)}
+.wedding-intro-photos{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,4fr);gap:clamp(.8rem,2.5vw,2rem);align-items:center}
+.wedding-intro-photos img,.wedding-gallery img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;background:var(--surface)}
+.wedding-intro-photos img:first-child{transform:translateY(9%)}
+.wedding-intro-copy h2{font-size:clamp(3rem,6vw,6.1rem)}
+.wedding-intro-copy em{color:var(--accent)}
+.wedding-intro-copy p{max-width:33rem;margin:1.35rem 0 0;color:var(--muted)}
+.gallery-title{margin:0 0 1.25rem;font-size:clamp(2rem,7.5vw,3.25rem);text-transform:uppercase}
+@media (min-width: 741px) { .gallery-title { display: none; } }
+.wedding-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.3rem,1.3vw,1.25rem)}
+h3{font-size:clamp(1.7rem,3.4vw,3.2rem);margin-top:.3rem}
+.our-best{background:#191919;color:var(--paper);border-block:1px solid #2d2d2d}
+.our-best-inner{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:clamp(2rem,6vw,6rem);padding-block:clamp(4.75rem,9vw,8rem)}
+.our-best-copy h2{font-size:clamp(4.5rem,10vw,9rem);color:var(--green)}
+.our-best-services{display:grid;gap:1.55rem;margin-top:clamp(1.75rem,4vw,3rem)}
+.our-best-services h3{margin:0;font-family:var(--sans);font-size:clamp(1.15rem,2vw,1.45rem);font-weight:700;line-height:1.35}
+.our-best-copy p{max-width:40rem;color:var(--muted);margin:.5rem 0 0}
+.our-best-copy .our-best-delivery{margin-top:1.75rem}
+.our-best-delivery strong{color:var(--green)}
+.our-best-copy .button{margin-top:1.75rem}
+.our-best-image{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center;border-radius:.2rem}
+.social{text-align:center}
+.social h2{font-size:clamp(3rem,7vw,6.5rem)}
+.social-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;max-width:53rem;margin:2rem auto 0;text-align:left}
+.social-link{display:flex;gap:1rem;align-items:center;min-width:0;padding:clamp(1rem,3vw,1.6rem);border:1px solid var(--line);border-radius:1rem;background:#151515}
+.social-link:hover,.social-link:focus-visible{border-color:var(--green);background:#1c1c1c}
+.social-icon{display:block;flex:none;width:2.75rem;height:2.75rem;object-fit:contain}
+.social-link strong,.social-link span span{display:block}
+.social-link strong{font-size:1.2rem}
+.social-link span span{color:var(--muted);overflow-wrap:anywhere}
+.site-footer{background:#191919;border-top:1px solid #303030}
+.footer-main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);column-gap:clamp(1.75rem,5vw,5rem);row-gap:2rem;align-items:start;padding-block:clamp(3.5rem,7vw,6rem)}
+.site-footer ul{list-style:none;padding:0;margin:0}
+.footer-column h2{font-size:clamp(2.65rem,4.5vw,4.75rem);color:var(--green);margin:0 0 1.35rem}
+.footer-nav{display:flex;align-items:center;flex-wrap:wrap;column-gap:clamp(.85rem,1.6vw,1.65rem);row-gap:.3rem}
+.footer-nav a,.footer-contact a{display:inline-block;overflow-wrap:anywhere}
+.footer-nav a,.footer-contact a{padding-block:.25rem}
+.footer-contact-column{text-align:right}
+.footer-contact li{display:flex;justify-content:flex-end;align-items:baseline;flex-wrap:wrap;column-gap:.4rem;min-width:0}
+.footer-contact li+li{margin-top:.4rem}
+.site-footer .footer-contact{font-size:clamp(1.05rem,1.5vw,1.2rem);font-weight:400}
+.footer-contact span,.footer-contact a{font:inherit}
+.footer-contact span{color:var(--muted)}
+.footer-rating{display:inline-flex;flex-wrap:wrap;align-items:center;gap:.35rem .85rem;max-width:100%;min-height:3.65rem;margin-top:1.4rem;padding:.75rem 1.15rem;border:1px solid #5e4a2c;border-radius:.6rem;background:#201b16}
+.footer-rating-stars{color:#f5bf50;font-size:1.35rem;line-height:1;letter-spacing:.12em}
+.footer-rating-icon{display:block;flex:none;width:1.75rem;height:1.75rem}
+.footer-rating-label{color:var(--paper);font-size:1.05rem}
+.footer-rating-label strong{margin-right:.3rem}
+.site-footer .footer-rating:hover{border-color:#f5bf50;background:#2c2318;text-decoration:none}
+.footer-contact a:hover,.footer-nav a:hover{color:var(--green)}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-top:1px solid #383838;padding-block:1.5rem;color:var(--muted)}
+.footer-bottom small{font-size:.9rem}
+.footer-back{display:inline-flex;align-items:center;justify-content:center;min-height:3.25rem;padding:.4rem 1.4rem;background:var(--accent);color:var(--ink);border:1px solid transparent;border-radius:100px;font-size:clamp(1.05rem,2vw,1.3rem);font-weight:700}
+.footer-back:hover{background:var(--accent-hover);text-decoration:none}
+@media(max-width:740px){
+  .wedding-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .footer-main{grid-template-columns:1fr}
+  .footer-contact-column{text-align:left}
+  .footer-contact li{justify-content:flex-start}
+}
+@media(max-width:1060px){
+  html.mobile-menu-open{overflow:hidden}
+  .js .menu{display:grid;place-items:center;width:3rem;height:3rem;padding:0;border:0;border-radius:0}
+  .js .header-navigation nav{display:none}
+  .js .header-navigation.is-open{position:fixed;inset:0;overflow:auto;overscroll-behavior:contain;background:#171717}
+  .js .menu[aria-expanded="true"]{position:fixed;z-index:1;top:max(1rem,env(safe-area-inset-top));right:max(1rem,env(safe-area-inset-right));display:grid;place-items:center;width:3.25rem;height:3.25rem;padding:0;border-color:transparent;background:#171717;color:var(--paper)}
+  .js .menu[aria-expanded="true"] .menu-icon{display:none}
+  .js .menu[aria-expanded="true"] .menu-close{display:block;font-size:2.4rem;line-height:1;font-weight:400}
+  .js .header-navigation nav.open{display:flex;min-height:100%;padding:5.25rem 1.25rem 2.5rem;flex-direction:column;flex-wrap:nowrap;align-items:center;justify-content:safe center;gap:clamp(.4rem,1.8vh,1.1rem);font-size:clamp(1.25rem,5vw,1.8rem);letter-spacing:.1em;text-align:center}
+  .js .header-navigation nav a{display:grid;place-items:center;min-height:3rem;padding:.45rem 1.25rem;color:var(--paper)}
+  .js .header-navigation nav .nav-contact{color:var(--accent);border-color:var(--accent);margin-top:.35rem}
+  .js .header-navigation nav a:hover{color:var(--green)}
+  .js .header-navigation nav .nav-contact:hover{color:var(--accent-hover);border-color:var(--accent-hover)}
+  html:not(.js) .site-header,html:not(.js) nav{flex-wrap:wrap}
+}
+@media(max-width:740px){
+  .social-links{grid-template-columns:1fr}
+  .hero-image{object-position:58% center}
+  .our-best-inner{grid-template-columns:1fr}
+  .wedding-intro{grid-template-columns:1fr}
+  .wedding-intro-copy{grid-row:1}
+  .wedding-intro-photos img:first-child{transform:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-image{transition:none}}
+
+.booking-process { background: #000; border-bottom: 1px solid #332923; }
+.booking-inner { border-top: 1px solid var(--line); padding-block: var(--gallery-section-gap) clamp(2.75rem, 5vw, 5rem); }
+.booking-inner h2 { margin: 0 0 clamp(1.5rem, 3vw, 2.5rem); color: var(--paper); font: 800 clamp(1.15rem, 1.8vw, 1.5rem)/1.3 var(--sans); letter-spacing: .15em; text-transform: uppercase; }
+.booking-steps { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: clamp(1rem, 3vw, 2.5rem); padding: 0; margin: 0; list-style: none; }
+.booking-steps li { min-width: 0; border-top: 1px solid #594337; padding-top: .8rem; }
+.booking-step-number { display: block; color: var(--accent); font: 800 clamp(2.1rem, 4vw, 3.65rem)/1 var(--sans); letter-spacing: -.055em; }
+.booking-steps h3 { margin: .7rem 0 .5rem; font: 750 clamp(1.05rem, 1.7vw, 1.35rem)/1.25 var(--sans); }
+.booking-steps p { margin: 0; color: var(--muted); }
+@media (max-width: 850px) {
+  .booking-steps { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.5rem; }
+}
+@media (max-width: 430px) {
+  .booking-steps { grid-template-columns: minmax(0,1fr); }
+}
+
+.footer-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+@media (max-width: 740px) { .footer-actions { justify-content: flex-start; } }
+.footer-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 2.95rem;
+  padding: .55rem 1rem;
+  border: 1px solid #fff;
+  border-radius: 99rem;
+  font-size: .95rem;
+  font-weight: 750;
+  box-shadow: 0 .2rem .8rem #0005;
+}
+.footer-actions svg { flex: none; }
+.footer-actions-book { color: #fff; background: #181515; }
+.footer-actions-whatsapp { color: #fff; background: #12815d; }
+.footer-actions a:hover { text-decoration: underline; text-underline-offset: .2em; }
+@media (max-width: 540px) {
+  .footer-actions { gap: .35rem; }
+  .footer-actions a { min-height: 2.55rem; padding: .35rem .75rem; font-size: .85rem; }
+  .footer-actions svg { width: 16px; height: 16px; }
+}
+
+.hero-music-toggle {
+  position: absolute;
+  right: 6%;
+  bottom: 1rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid #fff9;
+  border-radius: 50%;
+  background: #171717dc;
+  color: var(--paper);
+}
+.hero-music-toggle:hover,.hero-music-toggle:focus-visible { color: var(--green); border-color: var(--green); }
+.hero-music-pause,.hero-music-toggle.is-playing .hero-music-play { display: none; }
+.hero-music-toggle.is-playing .hero-music-pause { display: block; }
+.hero-music-status:not(:empty) { position: absolute; right: 6%; bottom: 4.1rem; padding: .35rem .55rem; border-radius: .25rem; background: #171717; color: var(--paper); font-size: .875rem; }
+
+img { -webkit-touch-callout: none; }
+
+@media (min-width: 1061px) {
+  .home-page .hero-content { padding-bottom: clamp(2.75rem, 7vh, 5.75rem); }
+  .home-page .hero-content h1 { font-size: clamp(2.65rem, 6vw, 6.25rem); }
+  .home-page .hero-content .button-large {
+    min-height: 4.375rem;
+    padding-inline: clamp(1.5rem, 3.25vw, 2.875rem);
+    font-size: clamp(1.15rem, 1.72vw, 1.4rem);
+  }
+}

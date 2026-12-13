@@ -1,0 +1,52 @@
+.package-content { padding-block: clamp(2.25rem, 5vw, 4rem) clamp(3rem, 7vw, 6rem); }
+.package-section + .package-section { margin-top: clamp(3.5rem, 7vw, 6rem); padding-top: clamp(2.25rem, 4vw, 3.5rem); border-top: 1px solid var(--line); }
+.package-section h2 { font-size: clamp(2.75rem, 5vw, 5.2rem); }
+.package-section > p { color: var(--muted); margin: .75rem 0 1.5rem; }
+.package-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(.85rem, 2vw, 1.5rem); }
+.package-grid-pair { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.package-card {
+  --tier-color: #b9d0e3;
+  --tier-hover: #d7e8f6;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: clamp(1.1rem, 2.6vw, 2rem);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--tier-color);
+  border-radius: .65rem;
+  background: var(--surface);
+}
+.package-gold { --tier-color: #f6b94f; --tier-hover: #ffd585; }
+.package-platinum { --tier-color: #66dfc5; --tier-hover: #9cf3df; }
+.package-dj-addons { --tier-color: #ff987f; --tier-hover: #ffb6a5; }
+.package-addon-note { margin: -.3rem 0 0; color: var(--muted); }
+.package-dj-addons .package-addon-note { margin: 0; padding-top: .55rem; }
+.package-vendors-button { min-height: clamp(3.55rem, 5vw, 4.3rem); padding: .75rem clamp(1.25rem, 3vw, 2.75rem); font-size: clamp(1.05rem, 1.65vw, 1.35rem); text-align: center; }
+.package-card h3 { margin: 0; color: var(--tier-color); font-size: clamp(2.5rem, 4.7vw, 4.5rem); }
+.package-card ul { padding: 0; margin: 0; list-style: none; }
+.package-card li { padding-block: .55rem; border-bottom: 1px solid #303030; }
+.package-card li:last-child { border-bottom: 0; }
+.package-card .button { align-self: flex-start; margin-top: auto; min-height: 3.55rem; padding: .7rem 1.55rem; font-size: 1.05rem; background: var(--tier-color); color: var(--ink); }
+.package-card:is(:hover, :focus-within) { border-color: var(--tier-color); box-shadow: 0 .65rem 2rem #0006; }
+.package-card .button:hover { background: var(--tier-hover); }
+.package-card .button:focus-visible { outline-color: var(--tier-hover); }
+@media (max-width: 850px) {
+  .package-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 575px) {
+  .package-grid { grid-template-columns: minmax(0,1fr); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .package-card { transition: border-color .2s ease, box-shadow .2s ease; }
+  .package-card .button { transition: background-color .2s ease, translate .2s ease; }
+  .package-card .button:hover { translate: 0 -2px; }
+  .packages-page .experience-hero h1 { animation: section-entrance .65s .12s ease-out both; }
+  .packages-page .reveal-pending { opacity: 0; }
+  .packages-page .reveal-visible {
+    animation: section-entrance .62s cubic-bezier(.2,.7,.25,1) var(--package-delay, 0s) both;
+  }
+  .packages-page :is(.package-card:nth-child(even), .addons-grid article:nth-child(even)) { --package-delay: .09s; }
+  .packages-page :is(.reveal-pending, .reveal-visible):focus-within { opacity: 1; animation: none; }
+}
+
+.packages-page .services-addons { background: #000; }

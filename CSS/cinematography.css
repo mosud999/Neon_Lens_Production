@@ -1,0 +1,41 @@
+.films-content { padding-bottom: 0; }
+.cinema-intro .service-feature-copy > p:first-child { margin-top: 0; }
+.cinema-intro .cinema-delivery {
+  margin-top: 1.5rem;
+  padding: 1rem 1.2rem;
+  border-left: 2px solid var(--accent);
+  background: var(--surface);
+}
+.cinema-delivery strong { display: block; margin-bottom: .35rem; color: var(--accent); }
+.film-gallery {
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+  padding-top: clamp(2.5rem, 5vw, 4rem);
+  border-top: 1px solid var(--line);
+}
+.film-gallery h2 { margin: 0 0 clamp(1.5rem, 3vw, 2.5rem); }
+.film-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 2.4vw, 2rem); }
+.film-card { min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: .65rem; background: var(--surface); }
+.film-card:first-child { grid-column: 1 / -1; width: min(100%, 62rem); justify-self: center; border-color: #426353; }
+.film-card iframe { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; min-height: 200px; border: 0; background: #000; }
+.film-card-copy { display: flex; justify-content: space-between; align-items: center; gap: .65rem 1rem; flex-wrap: wrap; padding: 1rem 1.25rem; }
+.film-card h3 { margin: 0; font-size: clamp(1.7rem, 3vw, 2.5rem); }
+.film-credit { margin: .35rem 0 0; color: var(--muted); font-size: .875rem; }
+.film-card a { display: inline-block; padding-block: .4rem; color: var(--green); text-decoration: underline; text-underline-offset: .25em; }
+.film-card a:hover { color: var(--paper); }
+@media (max-width: 740px) {
+  .film-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .services-hero-copy h1 { animation: section-entrance .55s ease-out both; }
+  .cinema-intro .service-feature-copy,
+  .cinema-intro img { animation: section-entrance .65s .08s ease-out both; }
+  @supports (animation-timeline: view()) {
+    :is(.film-gallery h2, .film-card, .social h2, .social-link, .footer-column, .footer-bottom) {
+      animation: section-entrance linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+    :is(.film-card, .social-link, .footer-column, .footer-bottom):focus-within { animation: none; }
+  }
+}
