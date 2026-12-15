@@ -18,6 +18,11 @@ if (window.location.hostname === '127.0.0.1') {
       const player = document.createElement('iframe');
       const embedUrl = new URL(`https://www.youtube-nocookie.com/embed/${cover.dataset.videoId}`);
       embedUrl.searchParams.set('autoplay', '1');
+      embedUrl.searchParams.set('playsinline', '1');
+      if (event.pointerType === 'touch' || window.matchMedia('(pointer: coarse)').matches) {
+        // Mobile browsers can block autoplay with sound while the iframe loads.
+        embedUrl.searchParams.set('mute', '1');
+      }
       embedUrl.searchParams.set('origin', window.location.origin);
       player.src = embedUrl.href;
       player.title = cover.getAttribute('aria-label').replace(/^Play /, '');
