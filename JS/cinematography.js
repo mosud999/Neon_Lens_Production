@@ -4,34 +4,35 @@ if (window.location.hostname === '127.0.0.1') {
   previewUrl.hostname = 'localhost';
   window.location.replace(previewUrl.href);
 } else {
-  let activeFilm;
+  const filmFrames = document.querySelectorAll('.film-card iframe[data-video-id]');
+  for (const frame of filmFrames) {
+    const embedUrl = new URL(`https://www.youtube-nocookie.com/embed/${frame.dataset.videoId}`);
+    embedUrl.searchParams.set('playsinline', '1');
+    embedUrl.searchParams.set('enablejsapi', '1');
+    embedUrl.searchParams.set('origin', window.location.origin);
+    frame.src = embedUrl.href;
+  }
 
-  document.querySelectorAll('.film-cover').forEach(cover => {
-    cover.addEventListener('click', event => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  window.onYouTubeIframeAPIReady = () => {
+    const players = new Set();
+    for (const frame of filmFrames) {
+      new YT.Player(frame, {
+        events: {
+          onReady({ target }) {
+            players.add(target);
+          },
+          onStateChange({ target, data }) {
+            if (data !== YT.PlayerState.PLAYING) return;
+            for (const player of players) {
+              if (player !== target) player.pauseVideo();
+            }
+          },
+        },
+      });
+    }
+  };
 
-      event.preventDefault();
-      if (activeFilm) {
-        activeFilm.player.replaceWith(activeFilm.cover);
-      }
-
-      const player = document.createElement('iframe');
-      const embedUrl = new URL(`https://www.youtube-nocookie.com/embed/${cover.dataset.videoId}`);
-      embedUrl.searchParams.set('autoplay', '1');
-      embedUrl.searchParams.set('playsinline', '1');
-      if (event.pointerType === 'touch' || window.matchMedia('(pointer: coarse)').matches) {
-        // Mobile browsers can block autoplay with sound while the iframe loads.
-        embedUrl.searchParams.set('mute', '1');
-      }
-      embedUrl.searchParams.set('origin', window.location.origin);
-      player.src = embedUrl.href;
-      player.title = cover.getAttribute('aria-label').replace(/^Play /, '');
-      player.referrerPolicy = 'strict-origin-when-cross-origin';
-      player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-      player.allowFullscreen = true;
-      cover.replaceWith(player);
-      activeFilm = { player, cover };
-      player.focus();
-    });
-  });
+  const playerApi = document.createElement('script');
+  playerApi.src = 'https://www.youtube.com/iframe_api';
+  document.head.append(playerApi);
 }
