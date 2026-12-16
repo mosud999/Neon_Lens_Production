@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="../CSS/inquiry.css?v=original-inquiry-heading-sizes">
 <script src="../JS/main.js?v=image-save-deterrent" defer></script>
 <script src="../JS/inquiry-cities.js" defer></script>
-<script src="../JS/inquiry.js?v=contact-icons" defer></script>
+<script src="../JS/inquiry.js?v=formspree-browser" defer></script>
 </head>
 <body id="top" class="inquiry-page">
 <a class="skip" href="#main">Skip to content</a>
@@ -42,7 +42,7 @@
     <section class="inquiry-card" aria-labelledby="inquiry-form-title">
       <h2 id="inquiry-form-title">Your Event Details</h2>
       <p class="inquiry-required">Fields marked * are required.</p>
-      <form id="inquiry-form">
+      <form id="inquiry-form" method="post" action="https://formspree.io/f/mnpvzole">
         <div class="inquiry-fields">
           <label>Your name *<input name="name" autocomplete="name" maxlength="100" required></label>
           <label>Email address *<input name="email" type="email" autocomplete="email" maxlength="150" required></label>

@@ -4,6 +4,36 @@ const status = document.querySelector('#inquiry-status');
 const state = form.elements.state;
 const city = form.elements.city;
 const cityChoices = document.querySelector('#inquiry-cities');
+const localPreview = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+const emailLabels = {
+  name: 'Name',
+  email: 'email',
+  phone: 'Phone',
+  eventType: 'Event type',
+  date: 'Event date',
+  hours: 'Total service hours',
+  state: 'State',
+  city: 'City',
+  venue: 'Venue',
+  guests: 'Estimated guest count',
+  budget: 'Estimated budget',
+  services: 'Requested services',
+  notes: 'Additional details',
+};
+
+function formatEmailFields(data) {
+  const formatted = {
+    ...data,
+    date: new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' })
+      .format(new Date(data.date + 'T00:00:00Z')),
+    services: data.services.join(', '),
+  };
+  return Object.fromEntries(
+    Object.entries(emailLabels)
+      .filter(([field]) => formatted[field]?.trim())
+      .map(([field, label]) => [label, formatted[field].trim()]),
+  );
+}
 
 function updateCityChoices(resetCity) {
   if (resetCity) city.value = '';
@@ -49,20 +79,22 @@ form.addEventListener('submit', async event => {
   showStatus('Sending your inquiry…', '');
 
   try {
-    const response = await fetch('/api/inquiry', {
+    const response = await fetch(localPreview ? '/api/inquiry' : form.action, {
       method: 'POST',
-      headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify(data),
+      headers: {Accept: 'application/json', 'Content-Type': 'application/json'},
+      body: JSON.stringify(localPreview ? data : formatEmailFields(data)),
     });
     const result = await response.json();
-    if (!response.ok) {
-      showStatus(result.message || 'We couldn’t send your inquiry. Please try again.', 'error');
+    if (!response.ok || (!localPreview && result.ok !== true)) {
+      showStatus(localPreview && result.message
+        ? result.message
+        : 'We couldn’t send your inquiry. Please try again or contact us by phone or email.', 'error');
       return;
     }
     form.reset();
     updateCityChoices(true);
     validateServices();
-    showStatus(result.message, 'success');
+    showStatus('Thanks! We received your inquiry.', 'success');
   } catch {
     showStatus('Online delivery is unavailable. Please call or email us.', 'error');
   } finally {
