@@ -73,7 +73,7 @@ h2{font-size:clamp(3rem,6.5vw,6.5rem)}
 .wedding-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.3rem,1.3vw,1.25rem)}
 h3{font-size:clamp(1.7rem,3.4vw,3.2rem);margin-top:.3rem}
 .our-best{background:#191919;color:var(--paper);border-block:1px solid #2d2d2d}
-.our-best-inner{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:clamp(2rem,6vw,6rem);padding-block:clamp(4.75rem,9vw,8rem)}
+.our-best-inner{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:clamp(2rem,6vw,6rem);padding-block:clamp(3.75rem,7vw,6.5rem)}
 .our-best-copy h2{font-size:clamp(4.5rem,10vw,9rem);color:var(--green)}
 .our-best-services{display:grid;gap:1.55rem;margin-top:clamp(1.75rem,4vw,3rem)}
 .our-best-services h3{margin:0;font-family:var(--sans);font-size:clamp(1.15rem,2vw,1.45rem);font-weight:700;line-height:1.35}
@@ -151,7 +151,7 @@ h3{font-size:clamp(1.7rem,3.4vw,3.2rem);margin-top:.3rem}
 .booking-inner h2 { margin: 0 0 clamp(1.5rem, 3vw, 2.5rem); color: var(--paper); font: 800 clamp(1.25rem, 2vw, 1.625rem)/1.3 var(--sans); letter-spacing: .15em; text-transform: uppercase; }
 .booking-steps { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: clamp(1rem, 3vw, 2.5rem); padding: 0; margin: 0; list-style: none; }
 .booking-steps li { min-width: 0; border-top: 1px solid #594337; padding-top: .8rem; }
-.booking-step-number { display: block; color: var(--accent); font: 800 clamp(2.1rem, 4vw, 3.65rem)/1 var(--sans); letter-spacing: -.055em; }
+.booking-step-number { display: block; color: var(--accent); font: 800 clamp(1.9rem, 3.6vw, 3.3rem)/1 var(--sans); letter-spacing: -.055em; }
 .booking-steps h3 { margin: .7rem 0 .5rem; font: 750 clamp(1.05rem, 1.7vw, 1.35rem)/1.25 var(--sans); }
 .booking-steps p { margin: 0; color: var(--muted); }
 @media (max-width: 850px) {
@@ -218,7 +218,32 @@ img { -webkit-touch-callout: none; }
 }
 
 .home-page .button-green:hover { background: var(--accent-hover); }
-.home-page .hero { align-items: center; min-height: clamp(28rem, 58vh, 42rem); }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (offset-path: inset(0 round 100px)) {
+    .home-page .nav-contact { position: relative; }
+
+    .home-page .nav-contact::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 11px;
+      height: 11px;
+      background: radial-gradient(circle, #fff4d8, #edbf76 72%);
+      clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+      offset-path: inset(0 round 100px);
+      offset-rotate: 0deg;
+      animation: inquire-star 3.8s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes inquire-star {
+      to { offset-distance: 100%; }
+    }
+  }
+}
+.home-page .hero { align-items: center; min-height: clamp(29.5rem, 62vh, 44rem); }
 .home-page .hero::after {
   background: linear-gradient(90deg, #050403e8, #05040380 55%, #0504031a),
               linear-gradient(0deg, #050403d9, transparent 76%);
@@ -232,10 +257,22 @@ img { -webkit-touch-callout: none; }
   margin-bottom: 1.35rem;
   background: var(--accent);
 }
-.home-page :is(.hero-content h1, .footer-column h2, #our-best-title) {
+.home-page :is(.hero-content h1, .footer-column h2, #our-best-title, #social-title) {
   font-family: Georgia, "Times New Roman", serif;
 }
-.home-page .footer-column h2 { font-size: clamp(2rem, 3.2vw, 3.35rem); }
+.home-page .footer-column h2 { font-size: clamp(2.2rem, 3.5vw, 3.65rem); }
+.home-page .social { max-width: 53rem; container-type: inline-size; }
+.home-page #social-title {
+  font-size: clamp(2rem, 4.7vw, 4rem);
+  font-size: 9.42cqi;
+  white-space: nowrap;
+}
+.home-page .footer-actions a {
+  min-height: clamp(3.1rem, 5vw, 3.35rem);
+  padding: .6rem 1.1rem;
+  font-size: clamp(.975rem, 1.35vw, 1.025rem);
+}
+.home-page .footer-actions-whatsapp { color: #10291e; background: linear-gradient(180deg, #3ebd46, #27a730); }
 .home-page #our-best-title { font-size: clamp(3rem, 6vw, 5.5rem); }
 .home-page .our-best-copy .inquiry-button {
   min-height: clamp(3.75rem, 6vw, 4.5rem);
@@ -273,7 +310,7 @@ img { -webkit-touch-callout: none; }
 @media (max-width: 740px) {
   .home-page .site-header { padding-inline: 4.5%; }
   .home-page .brand img { width: clamp(9.5rem, 40vw, 12rem); }
-  .home-page .hero { min-height: max(26rem, calc(76svh - 4.5rem)); }
+  .home-page .hero { min-height: max(27.5rem, calc(80svh - 4.5rem)); }
   .home-page .hero-content { width: 91%; }
   .home-page .hero-content h1 { font-size: clamp(1.65rem, 8vw, 3.75rem); }
 }
