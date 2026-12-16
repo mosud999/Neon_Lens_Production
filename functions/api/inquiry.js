@@ -1,4 +1,3 @@
-const recipient = 'neonlensproductionllc@gmail.com';
 const services = new Set([
   'Photography', 'Cinematography', 'DJ & MC', 'Event Planning', 'Event Coordination',
 ]);
@@ -61,8 +60,6 @@ function formatInquiry(data) {
   }).format(parsed);
 
   return {
-    _subject: `New Neon Lens inquiry | ${formatted['Event type']} | ${date}`,
-    _template: 'table',
     ...formatted,
   };
 }
@@ -71,7 +68,7 @@ function reply(status, message) {
   return Response.json({ message }, { status, headers: { 'Cache-Control': 'no-store' } });
 }
 
-export async function onRequestPost({ request }) {
+export async function onRequestPost({ request, env }) {
   const origin = new URL(request.url).origin;
   if (request.headers.get('Origin') !== origin) {
     return reply(403, 'Submit the form from the Neon Lens inquiry page.');
@@ -89,8 +86,13 @@ export async function onRequestPost({ request }) {
     return reply(400, error instanceof SyntaxError ? 'We couldn’t read your inquiry.' : error.message);
   }
 
+  const formId = env.FORMSPREE_FORM_ID;
+  if (!formId || !/^[a-zA-Z0-9]+$/.test(formId)) {
+    return reply(503, 'Online delivery is unavailable. Please call or email us.');
+  }
+
   try {
-    const delivery = await fetch(`https://formsubmit.co/ajax/${recipient}`, {
+    const delivery = await fetch(`https://formspree.io/f/${formId}`, {
       method: 'POST',
       headers: {
         Accept: 'application/json',
@@ -101,8 +103,7 @@ export async function onRequestPost({ request }) {
       signal: AbortSignal.timeout(12000),
     });
     const result = await delivery.json();
-    if (delivery.ok && (result.success === true || result.success === 'true') &&
-        !/activat|confirm|verify/i.test(result.message ?? '')) {
+    if (delivery.ok && result.ok === true) {
       return reply(200, 'Thanks! We received your inquiry.');
     }
   } catch {
