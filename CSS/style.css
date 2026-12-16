@@ -207,12 +207,62 @@ h3{font-size:clamp(1.7rem,3.4vw,3.2rem);margin-top:.3rem}
 
 img { -webkit-touch-callout: none; }
 
-@media (min-width: 1061px) {
-  .home-page .hero-content { padding-bottom: clamp(2.75rem, 7vh, 5.75rem); }
-  .home-page .hero-content h1 { font-size: clamp(2.65rem, 6vw, 6.25rem); }
-  .home-page .hero-content .button-large {
-    min-height: 4.375rem;
-    padding-inline: clamp(1.5rem, 3.25vw, 2.875rem);
-    font-size: clamp(1.15rem, 1.72vw, 1.4rem);
-  }
+.home-page {
+  --ink: #050403;
+  --surface: #15120e;
+  --paper: #fffaf2;
+  --muted: #ded4c6;
+  --accent: #edbf76;
+  --accent-hover: #f7d79b;
+  --green: var(--accent);
+  --line: #514337;
+}
+
+.home-page .button-green:hover { background: var(--accent-hover); }
+.home-page .hero { align-items: center; min-height: clamp(28rem, 58vh, 42rem); }
+.home-page .hero::after {
+  background: linear-gradient(90deg, #050403e8, #05040380 55%, #0504031a),
+              linear-gradient(0deg, #050403d9, transparent 76%);
+}
+.home-page .hero-content { padding-block: clamp(2.5rem, 6vh, 4.5rem); }
+.home-page .hero-content::before {
+  content: "";
+  display: block;
+  width: 4.5rem;
+  height: 2px;
+  margin-bottom: 1.35rem;
+  background: var(--accent);
+}
+.home-page .hero-content h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.15rem, 5.3vw, 5.25rem);
+  line-height: 1.03;
+  margin-bottom: .45em;
+  text-shadow: 0 2px 4px #050403b3, 0 4px 12px #05040366;
+}
+.hero-tagline {
+  margin: 0 0 clamp(1.5rem, 4vw, 2.25rem);
+  color: var(--paper);
+  font-size: clamp(.95rem, 3.45vw, 1.35rem);
+  font-weight: 650;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.home-page .hero-portfolio {
+  gap: .75rem;
+  min-height: clamp(3.65rem, 6vw, 4.5rem);
+  padding: .8rem clamp(1.55rem, 3.5vw, 2.65rem);
+  background: linear-gradient(180deg, #f8d899, #e8ad5e);
+  color: var(--ink);
+  font-size: clamp(1.05rem, 2.5vw, 1.3rem);
+}
+.home-page .hero-portfolio:hover { background: var(--accent-hover); }
+.hero-portfolio span { font-size: 1.25em; line-height: 1; }
+
+@media (max-width: 740px) {
+  .home-page .site-header { padding-inline: 4.5%; }
+  .home-page .brand img { width: clamp(9.5rem, 40vw, 12rem); }
+  .home-page .hero { min-height: max(26rem, calc(76svh - 4.5rem)); }
+  .home-page .hero-content { width: 91%; }
+  .home-page .hero-content h1 { font-size: clamp(1.65rem, 8vw, 3.75rem); }
 }
