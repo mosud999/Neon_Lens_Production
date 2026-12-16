@@ -69,8 +69,7 @@ h2{font-size:clamp(3rem,6.5vw,6.5rem)}
 .wedding-intro-copy h2{font-size:clamp(3rem,6vw,6.1rem)}
 .wedding-intro-copy em{color:var(--accent)}
 .wedding-intro-copy p{max-width:33rem;margin:1.35rem 0 0;color:var(--muted)}
-.gallery-title{margin:0 0 1.25rem;font-size:clamp(2rem,7.5vw,3.25rem);text-transform:uppercase}
-@media (min-width: 741px) { .gallery-title { display: none; } }
+.gallery-title{margin:0 0 1.25rem;font-size:clamp(2rem,7.5vw,3.25rem)}
 .wedding-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.3rem,1.3vw,1.25rem)}
 h3{font-size:clamp(1.7rem,3.4vw,3.2rem);margin-top:.3rem}
 .our-best{background:#191919;color:var(--paper);border-block:1px solid #2d2d2d}
@@ -233,8 +232,16 @@ img { -webkit-touch-callout: none; }
   margin-bottom: 1.35rem;
   background: var(--accent);
 }
-.home-page .hero-content h1 {
+.home-page :is(.hero-content h1, .footer-column h2, #our-best-title) {
   font-family: Georgia, "Times New Roman", serif;
+}
+.home-page .footer-column h2 { font-size: clamp(2rem, 3.2vw, 3.35rem); }
+.home-page #our-best-title { font-size: clamp(3rem, 6vw, 5.5rem); }
+.home-page .our-best-copy .inquiry-button {
+  min-height: clamp(3.75rem, 6vw, 4.5rem);
+  padding: .8rem clamp(1.45rem, 3.25vw, 2.35rem);
+}
+.home-page .hero-content h1 {
   font-size: clamp(2.15rem, 5.3vw, 5.25rem);
   line-height: 1.03;
   margin-bottom: .45em;
@@ -248,13 +255,17 @@ img { -webkit-touch-callout: none; }
   letter-spacing: .09em;
   text-transform: uppercase;
 }
+.home-page :is(.hero-portfolio, .our-best-copy .inquiry-button) {
+  font-family: var(--sans);
+  font-size: clamp(1.125rem, 2.65vw, 1.4rem);
+  font-weight: 800;
+}
 .home-page .hero-portfolio {
   gap: .75rem;
-  min-height: clamp(3.65rem, 6vw, 4.5rem);
-  padding: .8rem clamp(1.55rem, 3.5vw, 2.65rem);
+  min-height: clamp(4rem, 6.4vw, 4.75rem);
+  padding: .85rem clamp(1.7rem, 3.75vw, 2.9rem);
   background: linear-gradient(180deg, #f8d899, #e8ad5e);
   color: var(--ink);
-  font-size: clamp(1.05rem, 2.5vw, 1.3rem);
 }
 .home-page .hero-portfolio:hover { background: var(--accent-hover); }
 .hero-portfolio span { font-size: 1.25em; line-height: 1; }
