@@ -30,6 +30,10 @@
 .service-feature:first-child { border: 0; padding-top: 0; }
 .service-feature:last-child { padding-bottom: 0; }
 .service-feature h2 { font-size: clamp(2.85rem, 6vw, 6rem); }
+.services-page .service-feature h2 { font-size: clamp(2.75rem, 5vw, 5.2rem); }
+@media (max-width: 740px) {
+  .services-page .service-feature h2 { font-size: min(3.25rem, 7vw); }
+}
 .service-feature p { color: var(--muted); max-width: 34rem; font-size: clamp(1rem, 1.4vw, 1.15rem); margin: 1.15rem 0 0; }
 .service-feature img {
   display: block;
@@ -118,4 +122,14 @@
   .experience-hero .experience-tagline { animation: section-entrance .55s .2s ease-out both; }
   .experience-hero .services-hero-copy > .label { animation: section-entrance .55s ease-out both; }
   .experience-hero .services-hero-copy h1 { animation-delay: .12s; }
+}
+
+:is(.services-page, .packages-page) #addons-title { font-size: clamp(2.25rem, 4.5vw, 4rem); }
+:is(.services-page, .packages-page) .services-addons {
+  background: var(--surface);
+  border-top-color: var(--line);
+}
+:is(.services-page, .packages-page) .addons-grid article {
+  background: var(--ink);
+  border-color: var(--line);
 }

@@ -34,7 +34,7 @@ button{cursor:pointer}
 .brand img{display:block;width:clamp(8.5rem,14vw,11.5rem);height:auto}
 nav{display:flex;align-items:center;gap:clamp(1rem,3vw,3rem)}
 .site-header nav,.site-header .menu{font:500 1rem/1.4 var(--sans);letter-spacing:.045em;text-transform:uppercase}
-.home-page .site-header nav a[aria-current="page"]{color:var(--green)}
+:is(.home-page, .services-page, .packages-page, .photography-page, .cinematography-page, .dj-mc-page, .inquiry-page) .site-header nav a[aria-current="page"]{color:var(--green)}
 nav a:hover,footer a:hover{text-decoration:underline;text-underline-offset:.3em}
 nav{justify-content:flex-end;gap:clamp(.75rem,1.8vw,1.8rem)}
 .nav-contact{color:var(--accent);border:1px solid var(--accent);padding:.6rem 1rem;border-radius:100px}
@@ -62,7 +62,7 @@ h2{font-size:clamp(3rem,6.5vw,6.5rem)}
 .work,.social{padding-block:clamp(4.5rem,9vw,8rem)}
 .home-page{--gallery-section-gap:clamp(1.5rem,3vw,2.75rem)}
 .home-page .work{padding-block:var(--gallery-section-gap)}
-.wedding-intro{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:center;gap:clamp(2rem,6vw,7rem);padding-block:clamp(4rem,8vw,7rem);border-bottom:1px solid var(--line)}
+.wedding-intro{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:center;gap:clamp(2rem,6vw,7rem);padding-block:clamp(2.125rem,5vw,4.25rem);border-bottom:1px solid var(--line)}
 .wedding-intro-photos{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,4fr);gap:clamp(.8rem,2.5vw,2rem);align-items:center}
 .wedding-intro-photos img,.wedding-gallery img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;background:var(--surface)}
 .wedding-intro-photos img:first-child{transform:translateY(9%)}
@@ -104,6 +104,7 @@ h3{font-size:clamp(1.7rem,3.4vw,3.2rem);margin-top:.3rem}
 .site-footer .footer-contact{font-size:clamp(1.05rem,1.5vw,1.2rem);font-weight:400}
 .footer-contact span,.footer-contact a{font:inherit}
 .footer-contact span{color:var(--muted)}
+:is(.home-page, .services-page, .packages-page, .photography-page, .cinematography-page, .dj-mc-page, .inquiry-page) .footer-contact span{color:inherit}
 .footer-rating{display:inline-flex;flex-wrap:wrap;align-items:center;gap:.35rem .85rem;max-width:100%;min-height:3.65rem;margin-top:1.4rem;padding:.75rem 1.15rem;border:1px solid #5e4a2c;border-radius:.6rem;background:#201b16}
 .footer-rating-stars{color:#f5bf50;font-size:1.35rem;line-height:1;letter-spacing:.12em}
 .footer-rating-icon{display:block;flex:none;width:1.75rem;height:1.75rem}
@@ -206,7 +207,7 @@ h3{font-size:clamp(1.7rem,3.4vw,3.2rem);margin-top:.3rem}
 
 img { -webkit-touch-callout: none; }
 
-.home-page {
+:is(.home-page, .services-page, .packages-page, .photography-page, .cinematography-page, .dj-mc-page, .inquiry-page) {
   --ink: #050403;
   --surface: #15120e;
   --paper: #fffaf2;
@@ -217,13 +218,13 @@ img { -webkit-touch-callout: none; }
   --line: #514337;
 }
 
-.home-page .button-green:hover { background: var(--accent-hover); }
+:is(.home-page, .services-page, .packages-page, .photography-page, .cinematography-page, .dj-mc-page, .inquiry-page) .button-green:hover { background: var(--accent-hover); }
 
 @media (prefers-reduced-motion: no-preference) {
   @supports (offset-path: inset(0 round 100px)) {
-    .home-page .nav-contact { position: relative; }
+    :is(.home-page, .services-page, .packages-page, .photography-page, .cinematography-page, .dj-mc-page, .inquiry-page) .nav-contact { position: relative; }
 
-    .home-page .nav-contact::after {
+    :is(.home-page, .services-page, .packages-page, .photography-page, .cinematography-page, .dj-mc-page, .inquiry-page) .nav-contact::after {
       content: "";
       position: absolute;
       top: 0;
@@ -257,22 +258,26 @@ img { -webkit-touch-callout: none; }
   margin-bottom: 1.35rem;
   background: var(--accent);
 }
-.home-page :is(.hero-content h1, .footer-column h2, #our-best-title, #social-title) {
+:is(.home-page, .services-page, .packages-page, .photography-page, .cinematography-page, .dj-mc-page, .inquiry-page) .footer-column h2,
+:is(.home-page, .services-page, .packages-page, .photography-page, .cinematography-page, .dj-mc-page, .inquiry-page) #social-title,
+.home-page :is(.hero-content h1, #our-best-title),
+:is(.services-page, .packages-page) .services-addons h2 {
   font-family: Georgia, "Times New Roman", serif;
 }
-.home-page .footer-column h2 { font-size: clamp(2.2rem, 3.5vw, 3.65rem); }
-.home-page .social { max-width: 53rem; container-type: inline-size; }
-.home-page #social-title {
-  font-size: clamp(2rem, 4.7vw, 4rem);
-  font-size: 9.42cqi;
+:is(.home-page, .services-page, .packages-page, .photography-page, .cinematography-page, .dj-mc-page, .inquiry-page) .footer-back { min-height: 3rem; padding-inline: 1.25rem; font-size: clamp(1rem, 1.85vw, 1.2rem); }
+:is(.home-page, .services-page, .packages-page, .photography-page, .cinematography-page, .dj-mc-page, .inquiry-page) .footer-column h2 { font-size: clamp(2.2rem, 3.5vw, 3.65rem); }
+:is(.home-page, .services-page, .packages-page, .photography-page, .cinematography-page, .dj-mc-page, .inquiry-page) .social { max-width: 53rem; container-type: inline-size; }
+:is(.home-page, .services-page, .packages-page, .photography-page, .cinematography-page, .dj-mc-page, .inquiry-page) #social-title {
+  font-size: clamp(1.8125rem, 4.2vw, 3.6rem);
+  font-size: 8.45cqi;
   white-space: nowrap;
 }
-.home-page .footer-actions a {
+:is(.home-page, .services-page, .packages-page, .photography-page, .cinematography-page, .dj-mc-page, .inquiry-page) .footer-actions a {
   min-height: clamp(3.1rem, 5vw, 3.35rem);
   padding: .6rem 1.1rem;
   font-size: clamp(.975rem, 1.35vw, 1.025rem);
 }
-.home-page .footer-actions-whatsapp { color: #10291e; background: linear-gradient(180deg, #3ebd46, #27a730); }
+:is(.home-page, .services-page, .packages-page, .photography-page, .cinematography-page, .dj-mc-page, .inquiry-page) .footer-actions-whatsapp { color: #10291e; background: linear-gradient(180deg, #3ebd46, #27a730); }
 .home-page #our-best-title { font-size: clamp(3rem, 6vw, 5.5rem); }
 .home-page .our-best-copy .inquiry-button {
   min-height: clamp(3.75rem, 6vw, 4.5rem);
@@ -292,10 +297,16 @@ img { -webkit-touch-callout: none; }
   letter-spacing: .09em;
   text-transform: uppercase;
 }
-.home-page :is(.hero-portfolio, .our-best-copy .inquiry-button) {
+.home-page :is(.hero-portfolio, .our-best-copy .inquiry-button),
+:is(.services-page, .packages-page) .services-addons .button {
   font-family: var(--sans);
   font-size: clamp(1.125rem, 2.65vw, 1.4rem);
   font-weight: 800;
+}
+:is(.services-page, .packages-page) .services-addons .button {
+  min-height: clamp(3.5rem, 5.4vw, 4.5rem);
+  padding: .75rem clamp(1.3rem, 3.5vw, 3rem);
+  font-size: clamp(1.05rem, 2.35vw, 1.3rem);
 }
 .home-page .hero-portfolio {
   gap: .75rem;
@@ -308,9 +319,41 @@ img { -webkit-touch-callout: none; }
 .hero-portfolio span { font-size: 1.25em; line-height: 1; }
 
 @media (max-width: 740px) {
-  .home-page .site-header { padding-inline: 4.5%; }
-  .home-page .brand img { width: clamp(9.5rem, 40vw, 12rem); }
+  :is(.home-page, .services-page, .packages-page, .photography-page, .cinematography-page, .dj-mc-page, .inquiry-page) .footer-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .45rem;
+  }
+  :is(.home-page, .services-page, .packages-page, .photography-page, .cinematography-page, .dj-mc-page, .inquiry-page) .footer-actions a {
+    justify-content: center;
+    gap: clamp(.25rem, 1.2vw, .5rem);
+    padding-inline: clamp(.35rem, 1.65vw, .9rem);
+    font-size: clamp(.75rem, 3.1vw, .975rem);
+    text-align: center;
+  }
+  :is(.home-page, .services-page, .packages-page, .photography-page, .cinematography-page, .dj-mc-page, .inquiry-page) .site-header { padding-inline: 4.5%; }
+  :is(.home-page, .services-page, .packages-page, .photography-page, .cinematography-page, .dj-mc-page, .inquiry-page) .brand img { width: clamp(9.5rem, 40vw, 12rem); }
   .home-page .hero { min-height: max(27.5rem, calc(80svh - 4.5rem)); }
   .home-page .hero-content { width: 91%; }
-  .home-page .hero-content h1 { font-size: clamp(1.65rem, 8vw, 3.75rem); }
+  .home-page .hero-content h1 { font-size: clamp(1.7rem, 8.25vw, 3.85rem); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-header .brand { position: relative; }
+  .site-header .brand::after {
+    content: "";
+    position: absolute;
+    top: 23%;
+    left: 31%;
+    width: 12px;
+    height: 12px;
+    background: radial-gradient(circle, #fffaf2, #edbf76 75%);
+    clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+    pointer-events: none;
+    animation: logo-twinkle 5s ease-in-out infinite;
+  }
+  @keyframes logo-twinkle {
+    0%, 18%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(.45); }
+    8% { opacity: 1; transform: translate(-50%, -50%) scale(1.15); }
+  }
 }
