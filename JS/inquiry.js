@@ -1,6 +1,9 @@
 const form = document.querySelector('#inquiry-form');
 const services = [...form.querySelectorAll('input[name="services"]')];
 const status = document.querySelector('#inquiry-status');
+const entry = document.querySelector('#inquiry-entry');
+const confirmation = document.querySelector('#inquiry-confirmation');
+const confirmationTitle = document.querySelector('#inquiry-confirmation-title');
 const state = form.elements.state;
 const city = form.elements.city;
 const cityChoices = document.querySelector('#inquiry-cities');
@@ -94,7 +97,10 @@ form.addEventListener('submit', async event => {
     form.reset();
     updateCityChoices(true);
     validateServices();
-    showStatus('Thanks! We received your inquiry.', 'success');
+    showStatus('', '');
+    entry.hidden = true;
+    confirmation.hidden = false;
+    confirmationTitle.focus();
   } catch {
     showStatus('Online delivery is unavailable. Please call or email us.', 'error');
   } finally {

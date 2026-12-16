@@ -7,10 +7,10 @@
 <title>Wedding &amp; Event Inquiries | Neon Lens Production</title>
 <link rel="stylesheet" href="../CSS/style.css?v=shared-logo-twinkle">
 <link rel="stylesheet" href="../CSS/services.css?v=original-tagline">
-<link rel="stylesheet" href="../CSS/inquiry.css?v=original-inquiry-heading-sizes">
+<link rel="stylesheet" href="../CSS/inquiry.css?v=inquiry-confirmation">
 <script src="../JS/main.js?v=image-save-deterrent" defer></script>
 <script src="../JS/inquiry-cities.js" defer></script>
-<script src="../JS/inquiry.js?v=formspree-browser" defer></script>
+<script src="../JS/inquiry.js?v=inquiry-confirmation" defer></script>
 </head>
 <body id="top" class="inquiry-page">
 <a class="skip" href="#main">Skip to content</a>
@@ -39,7 +39,7 @@
   </section>
 
   <div class="wrap inquiry-layout">
-    <section class="inquiry-card" aria-labelledby="inquiry-form-title">
+    <section class="inquiry-card" id="inquiry-entry" aria-labelledby="inquiry-form-title">
       <h2 id="inquiry-form-title">Your Event Details</h2>
       <p class="inquiry-required">Fields marked * are required.</p>
       <form id="inquiry-form" method="post" action="https://formspree.io/f/mnpvzole">
@@ -146,6 +146,19 @@
         <noscript><p>Email your event details to <a href="mailto:neonlensproductionllc@gmail.com">neonlensproductionllc@gmail.com</a>.</p></noscript>
       </form>
 
+    </section>
+
+    <section class="inquiry-card inquiry-confirmation" id="inquiry-confirmation" aria-labelledby="inquiry-confirmation-title" hidden>
+      <span class="inquiry-confirmation-icon" aria-hidden="true">✓</span>
+      <h2 id="inquiry-confirmation-title" tabindex="-1">Thank You for Your Inquiry</h2>
+      <p>Thank you for considering Neon Lens Production to be part of your special day. We’ve received your inquiry, and our team will be in touch shortly to discuss your event details, availability, and personalized packages.</p>
+      <p class="inquiry-confirmation-contact">For urgent inquiries, please call us at <a href="tel:+19738106925">973-810-6925</a>.</p>
+      <p>We look forward to bringing your wedding vision to life!</p>
+      <p class="inquiry-confirmation-signature">
+        Warm regards,<br>
+        <strong>Neon Lens Production</strong><br>
+        <span>Photography | Cinematography | DJ &amp; MC</span>
+      </p>
     </section>
 
     <aside class="inquiry-aside" aria-labelledby="inquiry-contact-title">
