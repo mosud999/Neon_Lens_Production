@@ -350,7 +350,7 @@ img { -webkit-touch-callout: none; }
     background: radial-gradient(circle, #fffaf2, #edbf76 75%);
     clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
     pointer-events: none;
-    animation: logo-twinkle 5s ease-in-out infinite;
+    animation: logo-twinkle 3s ease-in-out infinite;
   }
   @keyframes logo-twinkle {
     0%, 18%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(.45); }
