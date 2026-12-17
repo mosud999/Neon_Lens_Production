@@ -137,3 +137,23 @@
   outline: 2px solid #f8d899;
   outline-offset: 3px;
 }
+
+.inquiry-fields label { align-content: start; }
+.inquiry-card :is(input:not([type="checkbox"]), select, textarea)[aria-invalid="true"] {
+  border-color: #ff6666;
+  box-shadow: 0 0 0 1px #ff6666;
+}
+.inquiry-field-error {
+  display: block;
+  color: #ff8a8a;
+  font: 600 .85rem/1.45 var(--sans);
+  margin-top: .15rem;
+}
+.inquiry-card .inquiry-field-error[hidden] { display: none; }
+.inquiry-services[aria-invalid="true"] .inquiry-options {
+  outline: 1px solid #ff6666;
+  outline-offset: .3rem;
+  border-radius: .25rem;
+}
+.inquiry-services .inquiry-field-error { margin-top: .65rem; }
+#inquiry-status[data-state="error"] { color: #ff8a8a; }

@@ -7,6 +7,70 @@ const confirmationTitle = document.querySelector('#inquiry-confirmation-title');
 const state = form.elements.state;
 const city = form.elements.city;
 const cityChoices = document.querySelector('#inquiry-cities');
+const servicesGroup = form.querySelector('.inquiry-services');
+const fieldsToValidate = [...form.querySelectorAll('.inquiry-fields input, .inquiry-fields select, .inquiry-services, #inquiry-notes')];
+const fieldErrors = new Map();
+const touchedFields = new Set();
+let attemptedSubmit = false;
+
+for (const field of fieldsToValidate) {
+  const error = document.createElement('span');
+  error.className = 'inquiry-field-error';
+  error.id = 'inquiry-error-' + (field.name || 'services');
+  error.hidden = true;
+  const container = field === servicesGroup ? servicesGroup : field.closest('label');
+  if (container) container.append(error);
+  else field.after(error);
+  field.setAttribute('aria-describedby', [field.getAttribute('aria-describedby'), error.id].filter(Boolean).join(' '));
+  fieldErrors.set(field, error);
+}
+
+const requiredMessages = {
+  name: 'Please enter your name.',
+  email: 'Please enter your email address.',
+  phone: 'Please enter your phone number.',
+  eventType: 'Please select an event type.',
+  date: 'Please select your event date.',
+  state: 'Please select a state.',
+  city: 'Please enter your city.',
+};
+
+function getFieldError(field) {
+  if (field === servicesGroup) {
+    return services.some(input => input.checked) ? '' : 'Please select at least one service.';
+  }
+  if (field === city && city.disabled) return 'Please select a state first, then enter your city.';
+  const validity = field.validity;
+  if (validity.badInput) return 'Please enter a valid value.';
+  if (field.required && !field.value.trim()) return requiredMessages[field.name] || 'This field is required.';
+  if (validity.typeMismatch && field.name === 'email') return 'Please enter a valid email address.';
+  if (validity.patternMismatch && field.name === 'phone') return 'Please enter a valid 10-digit US phone number, optionally starting with +1.';
+  if (validity.rangeUnderflow || validity.rangeOverflow || validity.stepMismatch) {
+    if (field.name === 'hours') return 'Enter at least 0.5 hours, in half-hour increments.';
+    if (field.name === 'guests') return 'Enter a whole number from 1 to 100,000.';
+  }
+  return validity.valid ? '' : field.validationMessage;
+}
+
+function updateFieldError(field, validate) {
+  const message = validate ? getFieldError(field) : '';
+  const error = fieldErrors.get(field);
+  error.textContent = message;
+  error.hidden = !message;
+  if (message) field.setAttribute('aria-invalid', 'true');
+  else field.removeAttribute('aria-invalid');
+  return !message;
+}
+
+function validationField(target) {
+  return services.includes(target) ? servicesGroup : target;
+}
+
+function refreshField(field) {
+  if (fieldErrors.has(field) && (attemptedSubmit || touchedFields.has(field))) {
+    updateFieldError(field, true);
+  }
+}
 const localPreview = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
 const emailLabels = {
   name: 'Name',
@@ -46,17 +110,15 @@ function updateCityChoices(resetCity) {
   cityChoices.replaceChildren(...places.map(place => new Option(place, place)));
 }
 
-state.addEventListener('change', () => updateCityChoices(true));
+state.addEventListener('change', () => {
+  updateCityChoices(true);
+  refreshField(city);
+});
 updateCityChoices(false);
 window.addEventListener('pageshow', () => updateCityChoices(false));
 
-function validateServices() {
-  services[0].setCustomValidity(services.some(input => input.checked) ? '' : 'Select at least one service.');
-}
-
-validateServices();
-
 const submitButton = form.querySelector('button[type="submit"]');
+form.noValidate = true;
 submitButton.disabled = false;
 
 function showStatus(message, state) {
@@ -64,14 +126,31 @@ function showStatus(message, state) {
   status.dataset.state = state;
 }
 
-form.addEventListener('input', () => {
-  validateServices();
+form.addEventListener('focusout', event => {
+  const field = validationField(event.target);
+  if (!fieldErrors.has(field) || (field === servicesGroup && field.contains(event.relatedTarget))) return;
+  touchedFields.add(field);
+  updateFieldError(field, true);
+});
+
+form.addEventListener('input', event => {
+  refreshField(validationField(event.target));
   if (!submitButton.disabled) showStatus('', '');
 });
 
+form.addEventListener('change', event => refreshField(validationField(event.target)));
+
 form.addEventListener('submit', async event => {
   event.preventDefault();
-  if (submitButton.disabled || !form.reportValidity()) return;
+  if (submitButton.disabled) return;
+  attemptedSubmit = true;
+  const invalidFields = fieldsToValidate.filter(field => !updateFieldError(field, true));
+  if (invalidFields.length) {
+    showStatus('Please correct the highlighted fields and try again.', 'error');
+    const first = invalidFields[0];
+    (first === servicesGroup ? services[0] : first).focus();
+    return;
+  }
 
   const fields = new FormData(form);
   const data = Object.fromEntries(fields);
@@ -96,7 +175,9 @@ form.addEventListener('submit', async event => {
     }
     form.reset();
     updateCityChoices(true);
-    validateServices();
+    attemptedSubmit = false;
+    touchedFields.clear();
+    fieldsToValidate.forEach(field => updateFieldError(field, false));
     showStatus('', '');
     entry.hidden = true;
     confirmation.hidden = false;
