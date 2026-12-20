@@ -400,3 +400,28 @@ img { -webkit-touch-callout: none; }
   letter-spacing: .035em;
 }
 .footer-business-stamp + .footer-rating { margin-top: 1.2rem; }
+
+@media (max-width: 740px) {
+  .footer-rating {
+    flex-wrap: nowrap;
+    gap: clamp(.35rem, 1.5vw, .65rem);
+    padding: .7rem clamp(.55rem, 2.7vw, .85rem);
+    min-height: 3.7rem;
+  }
+  .footer-rating-icon {
+    width: clamp(1.3rem, 6vw, 1.75rem);
+    height: clamp(1.3rem, 6vw, 1.75rem);
+  }
+  .footer-rating-label { white-space: nowrap; font-size: clamp(.8rem, 3.5vw, 1.05rem); }
+  .footer-rating-label strong { margin-right: .15rem; }
+  .footer-rating-stars {
+    flex: none;
+    white-space: nowrap;
+    font-size: clamp(.95rem, 4vw, 1.2rem);
+    letter-spacing: .025em;
+  }
+  .footer-business-stamp { gap: .7rem; padding: .7rem 1rem .7rem .8rem; }
+  .footer-business-stamp-icon { width: 2.25rem; height: 2.25rem; font-size: 1.35rem; }
+  .footer-business-stamp strong { font-size: .98rem; }
+  .footer-business-stamp small { font-size: .8rem; }
+}
