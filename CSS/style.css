@@ -406,7 +406,7 @@ img { -webkit-touch-callout: none; }
     flex-wrap: nowrap;
     gap: clamp(.35rem, 1.5vw, .65rem);
     padding: .7rem clamp(.55rem, 2.7vw, .85rem);
-    min-height: 3.7rem;
+    min-height: 4rem;
   }
   .footer-rating-icon {
     width: clamp(1.3rem, 6vw, 1.75rem);
