@@ -27,6 +27,10 @@ for (const folder of ['CSS', 'JS', 'assets', 'images']) {
   });
 }
 
+for (const file of ['robots.txt', 'sitemap.xml']) {
+  cpSync(file, join(output, file));
+}
+
 publishPage('index.html', 'index.html');
 const redirects = [];
 for (const page of pages) {
