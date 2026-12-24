@@ -139,7 +139,6 @@
 }
 
 .inquiry-fields label { align-content: start; }
-.inquiry-city-fields { display: grid; align-content: start; gap: .65rem; }
 .inquiry-card :is(input:not([type="checkbox"]), select, textarea)[aria-invalid="true"] {
   border-color: #ff6666;
   box-shadow: 0 0 0 1px #ff6666;

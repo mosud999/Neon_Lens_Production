@@ -7,10 +7,10 @@
 <title>Book Wedding &amp; Event Services in NY, NJ &amp; PA | Neon Lens Production</title>
 <link rel="stylesheet" href="../CSS/style.css?v=mobile-footer-height-2">
 <link rel="stylesheet" href="../CSS/services.css?v=original-tagline">
-<link rel="stylesheet" href="../CSS/inquiry.css?v=city-picker">
+<link rel="stylesheet" href="../CSS/inquiry.css?v=optional-city">
 <script src="../JS/main.js?v=image-save-deterrent" defer></script>
 <script src="../JS/inquiry-cities.js" defer></script>
-<script src="../JS/inquiry.js?v=city-picker" defer></script>
+<script src="../JS/inquiry.js?v=optional-city" defer></script>
 <link rel="canonical" href="https://neonlensproduction.com/inquiry">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Book Wedding &amp; Event Services in NY, NJ &amp; PA | Neon Lens Production">
@@ -146,14 +146,11 @@
               <option value="WY">Wyoming</option>
             </select>
           </label>
-          <div class="inquiry-city-fields">
-            <label>Choose a city
-              <select id="inquiry-cities" disabled>
-                <option value="">Select a state first</option>
-              </select>
-            </label>
-            <label>City *<input name="city" placeholder="Select a state first" maxlength="100" required disabled></label>
-          </div>
+          <label>City
+            <select name="city" disabled>
+              <option value="">Select a state first</option>
+            </select>
+          </label>
           <label>Venue name<input name="venue" placeholder="If you’ve chosen a venue" maxlength="160"></label>
           <label>Estimated guest count<input name="guests" type="number" min="1" max="100000" inputmode="numeric"></label>
           <label>Estimated budget<input name="budget" placeholder="A range is fine" maxlength="80"></label>

@@ -7,7 +7,6 @@ const confirmationTitle = document.querySelector('#inquiry-confirmation-title');
 const state = form.elements.state;
 const city = form.elements.city;
 const eventDate = form.elements.date;
-const cityChoices = document.querySelector('#inquiry-cities');
 const servicesGroup = form.querySelector('.inquiry-services');
 const fieldsToValidate = [...form.querySelectorAll('.inquiry-fields input, .inquiry-fields select[name], .inquiry-services, #inquiry-notes')];
 const fieldErrors = new Map();
@@ -33,14 +32,12 @@ const requiredMessages = {
   eventType: 'Please select an event type.',
   date: 'Please select your event date.',
   state: 'Please select a state.',
-  city: 'Please enter your city.',
 };
 
 function getFieldError(field) {
   if (field === servicesGroup) {
     return services.some(input => input.checked) ? '' : 'Please select at least one service.';
   }
-  if (field === city && city.disabled) return 'Please select a state first, then enter your city.';
   const validity = field.validity;
   if (validity.badInput) return 'Please enter a valid value.';
   if (field.required && !field.value.trim()) return requiredMessages[field.name] || 'This field is required.';
@@ -105,28 +102,15 @@ function formatEmailFields(data) {
 }
 
 function updateCityChoices(resetCity) {
-  if (resetCity) city.value = '';
-  city.disabled = !state.value;
-  city.placeholder = state.value ? 'Choose or type a city' : 'Select a state first';
+  const previousCity = resetCity ? '' : city.value;
   const places = inquiryCitiesByState[state.value] || [];
-  cityChoices.disabled = !places.length;
-  const placeholder = state.value ? 'Choose from the list' : 'Select a state first';
-  cityChoices.replaceChildren(new Option(placeholder, ''), ...places.map(place => new Option(place, place)));
-  cityChoices.value = places.includes(city.value) ? city.value : '';
+  city.disabled = !places.length;
+  const placeholder = state.value ? 'Select a city' : 'Select a state first';
+  city.replaceChildren(new Option(placeholder, ''), ...places.map(place => new Option(place, place)));
+  city.value = places.includes(previousCity) ? previousCity : '';
 }
 
-state.addEventListener('change', () => {
-  updateCityChoices(true);
-  refreshField(city);
-});
-cityChoices.addEventListener('change', () => {
-  if (!cityChoices.value) return;
-  city.value = cityChoices.value;
-  city.dispatchEvent(new Event('input', { bubbles: true }));
-});
-city.addEventListener('input', () => {
-  cityChoices.value = (inquiryCitiesByState[state.value] || []).includes(city.value) ? city.value : '';
-});
+state.addEventListener('change', () => updateCityChoices(true));
 
 function updateDateMinimum() {
   const today = new Date();
