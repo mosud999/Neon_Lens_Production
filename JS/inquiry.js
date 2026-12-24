@@ -7,6 +7,7 @@ const confirmationTitle = document.querySelector('#inquiry-confirmation-title');
 const state = form.elements.state;
 const city = form.elements.city;
 const eventDate = form.elements.date;
+const pastDateMessage = 'Please select today or a future date.';
 const servicesGroup = form.querySelector('.inquiry-services');
 const fieldsToValidate = [...form.querySelectorAll('.inquiry-fields input, .inquiry-fields select[name], .inquiry-services, #inquiry-notes')];
 const fieldErrors = new Map();
@@ -39,11 +40,11 @@ function getFieldError(field) {
     return services.some(input => input.checked) ? '' : 'Please select at least one service.';
   }
   const validity = field.validity;
+  if (field === eventDate && (validity.customError || isPastEventDate())) return pastDateMessage;
   if (validity.badInput) return 'Please enter a valid value.';
   if (field.required && !field.value.trim()) return requiredMessages[field.name] || 'This field is required.';
   if (validity.typeMismatch && field.name === 'email') return 'Please enter a valid email address.';
   if (validity.patternMismatch && field.name === 'phone') return 'Please enter a valid 10-digit US phone number';
-  if (field === eventDate && validity.rangeUnderflow) return 'Please select today or a future date.';
   if (validity.rangeUnderflow || validity.rangeOverflow || validity.stepMismatch) {
     if (field.name === 'hours') return 'Enter at least 0.5 hours, in half-hour increments.';
     if (field.name === 'guests') return 'Enter a whole number from 1 to 100,000.';
@@ -119,6 +120,21 @@ function updateDateMinimum() {
   eventDate.min = `${today.getFullYear()}-${month}-${day}`;
 }
 
+function isPastEventDate() {
+  return eventDate.value !== '' && eventDate.value < eventDate.min;
+}
+
+eventDate.addEventListener('change', () => {
+  updateDateMinimum();
+  const pastDateSelected = isPastEventDate();
+  if (pastDateSelected) eventDate.value = '';
+  eventDate.setCustomValidity(pastDateSelected ? pastDateMessage : '');
+  if (pastDateSelected) {
+    touchedFields.add(eventDate);
+    updateFieldError(eventDate, true);
+  }
+});
+
 updateCityChoices(false);
 updateDateMinimum();
 eventDate.addEventListener('focus', updateDateMinimum);
@@ -185,6 +201,7 @@ form.addEventListener('submit', async event => {
       return;
     }
     form.reset();
+    eventDate.setCustomValidity('');
     updateCityChoices(true);
     attemptedSubmit = false;
     touchedFields.clear();
