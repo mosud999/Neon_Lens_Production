@@ -6,9 +6,10 @@ const confirmation = document.querySelector('#inquiry-confirmation');
 const confirmationTitle = document.querySelector('#inquiry-confirmation-title');
 const state = form.elements.state;
 const city = form.elements.city;
+const eventDate = form.elements.date;
 const cityChoices = document.querySelector('#inquiry-cities');
 const servicesGroup = form.querySelector('.inquiry-services');
-const fieldsToValidate = [...form.querySelectorAll('.inquiry-fields input, .inquiry-fields select, .inquiry-services, #inquiry-notes')];
+const fieldsToValidate = [...form.querySelectorAll('.inquiry-fields input, .inquiry-fields select[name], .inquiry-services, #inquiry-notes')];
 const fieldErrors = new Map();
 const touchedFields = new Set();
 let attemptedSubmit = false;
@@ -44,7 +45,8 @@ function getFieldError(field) {
   if (validity.badInput) return 'Please enter a valid value.';
   if (field.required && !field.value.trim()) return requiredMessages[field.name] || 'This field is required.';
   if (validity.typeMismatch && field.name === 'email') return 'Please enter a valid email address.';
-  if (validity.patternMismatch && field.name === 'phone') return 'Please enter a valid 10-digit US phone number, optionally starting with +1.';
+  if (validity.patternMismatch && field.name === 'phone') return 'Please enter a valid 10-digit US phone number';
+  if (field === eventDate && validity.rangeUnderflow) return 'Please select today or a future date.';
   if (validity.rangeUnderflow || validity.rangeOverflow || validity.stepMismatch) {
     if (field.name === 'hours') return 'Enter at least 0.5 hours, in half-hour increments.';
     if (field.name === 'guests') return 'Enter a whole number from 1 to 100,000.';
@@ -107,15 +109,39 @@ function updateCityChoices(resetCity) {
   city.disabled = !state.value;
   city.placeholder = state.value ? 'Choose or type a city' : 'Select a state first';
   const places = inquiryCitiesByState[state.value] || [];
-  cityChoices.replaceChildren(...places.map(place => new Option(place, place)));
+  cityChoices.disabled = !places.length;
+  const placeholder = state.value ? 'Choose from the list' : 'Select a state first';
+  cityChoices.replaceChildren(new Option(placeholder, ''), ...places.map(place => new Option(place, place)));
+  cityChoices.value = places.includes(city.value) ? city.value : '';
 }
 
 state.addEventListener('change', () => {
   updateCityChoices(true);
   refreshField(city);
 });
+cityChoices.addEventListener('change', () => {
+  if (!cityChoices.value) return;
+  city.value = cityChoices.value;
+  city.dispatchEvent(new Event('input', { bubbles: true }));
+});
+city.addEventListener('input', () => {
+  cityChoices.value = (inquiryCitiesByState[state.value] || []).includes(city.value) ? city.value : '';
+});
+
+function updateDateMinimum() {
+  const today = new Date();
+  const month = String(today.getMonth() + 1).padStart(2, '0');
+  const day = String(today.getDate()).padStart(2, '0');
+  eventDate.min = `${today.getFullYear()}-${month}-${day}`;
+}
+
 updateCityChoices(false);
-window.addEventListener('pageshow', () => updateCityChoices(false));
+updateDateMinimum();
+eventDate.addEventListener('focus', updateDateMinimum);
+window.addEventListener('pageshow', () => {
+  updateCityChoices(false);
+  updateDateMinimum();
+});
 
 const submitButton = form.querySelector('button[type="submit"]');
 form.noValidate = true;
@@ -143,6 +169,7 @@ form.addEventListener('change', event => refreshField(validationField(event.targ
 form.addEventListener('submit', async event => {
   event.preventDefault();
   if (submitButton.disabled) return;
+  updateDateMinimum();
   attemptedSubmit = true;
   const invalidFields = fieldsToValidate.filter(field => !updateFieldError(field, true));
   if (invalidFields.length) {

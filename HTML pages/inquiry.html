@@ -7,10 +7,10 @@
 <title>Book Wedding &amp; Event Services in NY, NJ &amp; PA | Neon Lens Production</title>
 <link rel="stylesheet" href="../CSS/style.css?v=mobile-footer-height-2">
 <link rel="stylesheet" href="../CSS/services.css?v=original-tagline">
-<link rel="stylesheet" href="../CSS/inquiry.css?v=field-validation">
+<link rel="stylesheet" href="../CSS/inquiry.css?v=city-picker">
 <script src="../JS/main.js?v=image-save-deterrent" defer></script>
 <script src="../JS/inquiry-cities.js" defer></script>
-<script src="../JS/inquiry.js?v=field-validation" defer></script>
+<script src="../JS/inquiry.js?v=city-picker" defer></script>
 <link rel="canonical" href="https://neonlensproduction.com/inquiry">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Book Wedding &amp; Event Services in NY, NJ &amp; PA | Neon Lens Production">
@@ -74,7 +74,7 @@
         <div class="inquiry-fields">
           <label>Your name *<input name="name" autocomplete="name" maxlength="100" required></label>
           <label>Email address *<input name="email" type="email" autocomplete="email" maxlength="150" required></label>
-          <label>Phone number *<input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="201-555-0123" maxlength="25" pattern="(?:\+?1[ .\-]?)?(?:\([2-9][0-9]{2}\)|[2-9][0-9]{2})[ .\-]?[2-9][0-9]{2}[ .\-]?[0-9]{4}" title="Enter a valid 10-digit US phone number, optionally starting with +1." required></label>
+          <label>Phone number *<input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="201-555-0123" maxlength="25" pattern="(?:\([0-9]{3}\)|[0-9]{3})[ .\-]?[0-9]{3}[ .\-]?[0-9]{4}" title="Please enter a valid 10-digit US phone number" required></label>
           <label>Event type *
             <select name="eventType" required>
               <option value="">Select an event type</option>
@@ -146,8 +146,14 @@
               <option value="WY">Wyoming</option>
             </select>
           </label>
-          <label>City *<input name="city" list="inquiry-cities" placeholder="Select a state first" maxlength="100" required disabled></label>
-          <datalist id="inquiry-cities"></datalist>
+          <div class="inquiry-city-fields">
+            <label>Choose a city
+              <select id="inquiry-cities" disabled>
+                <option value="">Select a state first</option>
+              </select>
+            </label>
+            <label>City *<input name="city" placeholder="Select a state first" maxlength="100" required disabled></label>
+          </div>
           <label>Venue name<input name="venue" placeholder="If you’ve chosen a venue" maxlength="160"></label>
           <label>Estimated guest count<input name="guests" type="number" min="1" max="100000" inputmode="numeric"></label>
           <label>Estimated budget<input name="budget" placeholder="A range is fine" maxlength="80"></label>
