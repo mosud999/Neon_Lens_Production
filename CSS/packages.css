@@ -77,6 +77,10 @@
 .package-card .button:focus-visible { outline-color: var(--tier-color); }
 .package-card .button:active { opacity: .85; }
 
+#photo-video-packages .package-platinum :is(h3, .button) {
+  --tier-color: #c6a7e1;
+}
+
 @media (hover: hover) {
   .package-card:hover { border-color: var(--tier-color); box-shadow: 0 .85rem 2rem #0009; }
 }
